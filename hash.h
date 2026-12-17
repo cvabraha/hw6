@@ -21,14 +21,32 @@ struct MyStringHash {
     {
         // Add your code here
 
-
+        unsigned long long w[5] = {0,0,0,0,0};
+        int end = (int)k.size();
+        int wi = 4;
+        while (end > 0 && wi >= 0) {
+          int start = (end - 6 > 0) ? end - 6 : 0;
+          unsigned long long val = 0;
+          for (int i = start; i < end; ++i){
+            val = val * 36 + letterDigitToNumber(k[i]);   // Horner's method
+          }
+          w[wi--] = val;
+          end = start;
+        }
+        unsigned long long h = 0;
+        for (int i = 0; i < 5; ++i){
+          h += rValues[i] * w[i];
+        }
+        return (HASH_INDEX_T)h;
     }
 
     // A likely helper function is to convert a-z,0-9 to an integral value 0-35
     HASH_INDEX_T letterDigitToNumber(char letter) const
     {
         // Add code here or delete this helper function if you do not want it
-
+        if (letter >= 'A' && letter <= 'Z') letter = letter - 'A' + 'a';
+        if (letter >= 'a' && letter <= 'z') return letter - 'a';
+        return letter - '0' + 26;
     }
 
     // Code to generate the random R values
